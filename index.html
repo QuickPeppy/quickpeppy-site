@@ -1,7 +1,242 @@
-Quick Peppy
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<H1>FollowUp</H1>
-<br>
-Technology should not replace relationships. It should help you keep them.
-<br>
-Comming Soon to Android
+    <title>FollowUp | Technology shouldn't replace relationships</title>
+
+    <style>
+        /* Fonts */
+        @font-face {
+            font-family: "SofiaSans";
+            src: url("./fonts/SofiaSans-Regular.ttf");
+        }
+
+        @font-face {
+            font-family: "SofiaSansBold";
+            src: url("./fonts/SofiaSans-Bold.ttf");
+        }
+
+        @font-face {
+            font-family: "Inter";
+            src: url("./fonts/Inter-Regular.ttf");
+        }
+
+        @font-face {
+            font-family: "InterSemi";
+            src: url("./fonts/Inter-SemiBold.ttf");
+        }
+
+        /* Light Theme */
+        :root {
+            --brand-primary: #0D9488;
+            --brand-accent: #99F6E4;
+            --background: #F8FAFC;
+            --card: #FFFFFF;
+            --primary-text: #0F172A;
+            --secondary-text: #475569;
+            --shadow: rgba(15,23,42,.08);
+        }
+
+        /* Dark Theme */
+        body.dark {
+            --brand-primary: #14B8A6;
+            --brand-accent: #5EEAD4;
+            --background: #111827;
+            --card: #1F2937;
+            --primary-text: #F9FAFB;
+            --secondary-text: #9CA3AF;
+            --shadow: rgba(0,0,0,.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--primary-text);
+            font-family: Inter,sans-serif;
+            transition: .25s ease;
+            min-height: 100vh;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            border: none;
+            border-radius: 999px;
+            background: var(--card);
+            color: var(--primary-text);
+            padding: .8rem 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px var(--shadow);
+            font-family: InterSemi;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .hero {
+            max-width: 850px;
+            text-align: center;
+        }
+
+        .product {
+            font-family: SofiaSansBold,sans-serif;
+            color: var(--brand-primary);
+            font-size: clamp(3rem,8vw,6rem);
+            line-height: 1;
+            margin-bottom: .5rem;
+        }
+
+        .byline {
+            color: var(--secondary-text);
+            font-family: InterSemi;
+            margin-bottom: 3rem;
+        }
+
+        .slogan {
+            font-family: SofiaSans,sans-serif;
+            font-size: clamp(1.6rem,4vw,2.7rem);
+            line-height: 1.25;
+            margin-bottom: 2rem;
+        }
+
+        .description {
+            color: var(--secondary-text);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid var(--brand-accent);
+            box-shadow: 0 12px 35px var(--shadow);
+        }
+
+        .coming {
+            color: var(--brand-primary);
+            font-family: InterSemi;
+            letter-spacing: 1px;
+        }
+
+        .android {
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .email-label {
+            color: var(--secondary-text);
+            margin-bottom: .5rem;
+        }
+
+        .email-link {
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-family: InterSemi;
+            font-size: 1.1rem;
+        }
+
+            .email-link:hover {
+                text-decoration: underline;
+            }
+
+        footer {
+            margin-top: 3rem;
+            color: var(--secondary-text);
+            font-size: .9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle" onclick="toggleTheme()">
+        🌙 Theme
+    </button>
+
+    <div class="page">
+
+        <div class="hero">
+
+            <h1 class="product">
+                FollowUp
+            </h1>
+
+            <div class="byline">
+                by QuickPeppy
+            </div>
+
+            <div class="slogan">
+                Technology shouldn't replace relationships.<br>
+                It should help you keep them.
+            </div>
+
+            <div class="description">
+                FollowUp helps you stay connected with the people who matter most.
+                Keep track of conversations, reminders, and meaningful follow-ups
+                so important relationships never slip through the cracks.
+            </div>
+
+            <div class="card">
+
+                <div class="coming">
+                    COMING TO ANDROID SOON
+                </div>
+
+                <div class="android">
+                    Early development is underway.
+                </div>
+
+                <div class="email-label">
+                    Questions, feedback, or early access inquiries:
+                </div>
+
+                <a class="email-link" href="mailto:support@quickpeppy.com">
+                    support@quickpeppy.com
+                </a>
+
+            </div>
+
+            <footer>
+                © 2026 QuickPeppy
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script>
+const savedTheme = localStorage.getItem("theme");
+
+if(savedTheme === "dark"){
+    document.body.classList.add("dark");
+}
+
+function toggleTheme(){
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+    );
+}
+    </script>
+
+</body>
+</html>
